@@ -26,7 +26,7 @@ You need: **[Claude Code](https://claude.com/claude-code)** installed, and a ter
 
 ```bash
 # 1 · get the kit
-git clone https://github.com/claude-malaysia/brand-kit.git
+git clone https://github.com/kingsleylow123/brand-kit.git
 
 # 2 · install the skill
 mkdir -p ~/.claude/skills
