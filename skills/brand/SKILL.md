@@ -37,6 +37,11 @@ Read `references/interview.md` and run the 6-question interview. Rules:
     (two truths in one shape). Author it as flattened path fills with hardcoded hex (print-safe).
 - **Page:** copy the `template/app/brand/` files, fill sections (Cover · Colour · Type · Logo ·
   Applications) reading everything from `tokens.ts`. Keep the `?flat` PDF mode.
+- **Document the mark** (so the user or any future designer reproduces it right first time):
+  fill the Logo section's "How the mark works" placeholders — `{{LOGO_DOUBLE_READ}}` (the two
+  truths the shape carries), `{{LOGO_GROUND}}` (ground colour/shape, e.g. "full-bleed disc, accent
+  `#XXXXXX`"), `{{LOGO_MARKS}}` (what the vector paths are). The reproduction rules below it
+  (trace-don't-draw, dssim, flattened paths, no masks) are universal — leave them.
 - **PDF:** run `template/scripts/export-pdf.sh` → a print-ready brand-book PDF to `~/Downloads`.
 - Read `references/gotchas.md` BEFORE the PDF step — the Chrome-PDF fill/mask trap will bite you.
 

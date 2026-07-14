@@ -60,6 +60,33 @@ export default function BrandBook() {
         <div className="logo-stage">
           <img src="/brand/mark/mark.svg" alt="{{BRAND_NAME}} mark" width={140} height={140} />
         </div>
+
+        {/* How the mark works — so Claude or any designer gets it right first time.
+            The skill fills the {{PLACEHOLDERS}}; the reproduction rules are universal. */}
+        <div className="mark-how">
+          <p className="mini-label">How the mark works — get the code right first time</p>
+          <p className="mark-read"><b>The idea:</b> {'{{LOGO_DOUBLE_READ}}'}</p>
+          <ul className="mark-parts">
+            <li><span>Ground</span> {'{{LOGO_GROUND}}'}</li>
+            <li><span>Marks</span> {'{{LOGO_MARKS}}'}</li>
+            <li><span>Artboard</span> 200×200, mark optically centred</li>
+            <li><span>Clear space</span> ≥ 25% of the mark width on every side</li>
+            <li><span>Min size</span> 24px screen / 10mm print — smaller? use a mono variant</li>
+          </ul>
+          <pre className="code">{`/* THE MARK IS TRACED, NOT DRAWN FROM A FORMULA.
+   Do NOT hand-build geometry from a description — every hand
+   attempt reads "off". The SVG files ARE the spec:
+     · /brand/mark/mark.svg            full colour
+     · /brand/mark/mark-mono-ink.svg   one colour, no ground
+     · /brand/mark/mark-mono-paper.svg reversed — for dark grounds
+
+   IF you must regenerate from a reference image:
+     1. vtracer --mode spline --color_precision 2   (raster → SVG)
+     2. svgo to clean · normalise onto a 200×200 artboard
+     3. score it:  dssim reference.png output.png   →   aim < 0.01
+   AUTHOR marks as flattened <path> fills with HARDCODED hex.
+   No CSS-variable fills. No <mask>. (Chrome print-to-PDF drops both.) */`}</pre>
+        </div>
       </section>
 
       {/* ── Applications ── */}
@@ -91,6 +118,14 @@ const CSS = `
   .bb .type-row{ display:flex; gap:24px; align-items:baseline; padding:18px 0; border-bottom:1px solid var(--line); }
   .bb .role{ flex:0 0 120px; font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-faint); }
   .bb .logo-stage{ margin-top:24px; background:var(--paper-2); border:1px solid var(--line); border-radius:20px; height:280px; display:flex; align-items:center; justify-content:center; }
+  .bb .mark-how{ margin-top:20px; border:1px solid var(--line); border-radius:18px; background:var(--card); padding:20px 22px; }
+  .bb .mini-label{ font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-deep); margin:0 0 12px; }
+  .bb .mark-read{ font-size:15px; line-height:1.55; color:var(--ink-soft); margin:0 0 14px; }
+  .bb .mark-read b{ color:var(--ink); font-weight:600; }
+  .bb .mark-parts{ list-style:none; margin:0 0 16px; padding:0; display:flex; flex-direction:column; gap:8px; }
+  .bb .mark-parts li{ font-size:14px; color:var(--ink-soft); }
+  .bb .mark-parts li span{ display:inline-block; min-width:96px; font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-deep); }
+  .bb .code{ font-family:var(--mono); font-size:12px; line-height:1.6; color:var(--ink); white-space:pre-wrap; margin:0; background:var(--paper-2); border-radius:12px; padding:14px 16px; overflow-x:auto; }
   .bb .last{ padding-bottom:16vh; }
   .bb .reveal{ opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
   .bb .reveal.in{ opacity:1; transform:none; }
